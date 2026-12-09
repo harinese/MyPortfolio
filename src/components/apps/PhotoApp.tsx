@@ -10,7 +10,7 @@ export const PhotoApp: React.FC = () => {
   return (
     <div className="p-3 flex flex-col items-center justify-center h-full select-none">
       <motion.div
-        className="relative w-full h-full min-h-[360px] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-black/40 group"
+        className="relative w-full h-full min-h-[300px] sm:min-h-[360px] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-black/40 group"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}

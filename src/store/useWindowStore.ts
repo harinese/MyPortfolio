@@ -12,6 +12,9 @@ interface WindowStore {
   openAboutGroup: () => void;
   closeWindow: (id: string) => void;
   minimizeWindow: (id: string) => void;
+  restoreWindow: (id: string) => void;
+  minimizeAll: () => void;
+  closeAllWindows: () => void;
   maximizeWindow: (id: string, desktopWidth: number, desktopHeight: number) => void;
   focusWindow: (id: string) => void;
   updatePosition: (id: string, position: WindowPosition) => void;
@@ -193,6 +196,26 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
         w.id === id ? { ...w, isMinimized: !w.isMinimized } : w
       ),
     });
+  },
+
+  restoreWindow: (id) => {
+    const { nextZIndex } = get();
+    set({
+      windows: get().windows.map((w) =>
+        w.id === id ? { ...w, isMinimized: false, zIndex: nextZIndex } : w
+      ),
+      nextZIndex: nextZIndex + 1,
+    });
+  },
+
+  minimizeAll: () => {
+    set({
+      windows: get().windows.map((w) => ({ ...w, isMinimized: true })),
+    });
+  },
+
+  closeAllWindows: () => {
+    set({ windows: [] });
   },
 
   maximizeWindow: (id, desktopWidth, desktopHeight) => {

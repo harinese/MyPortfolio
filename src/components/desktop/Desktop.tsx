@@ -7,6 +7,7 @@ import { Dock } from '@/components/dock/Dock';
 import { WindowManager } from '@/components/window/WindowManager';
 import { DesktopIcons } from '@/components/desktop/DesktopIcons';
 import { TerminalOverlay } from '@/components/terminal/TerminalOverlay';
+import { MobileOS } from '@/components/mobile/MobileOS';
 import { MENUBAR_HEIGHT } from '@/hooks/useDesktopBounds';
 
 export const Desktop: React.FC = () => {
@@ -35,25 +36,33 @@ export const Desktop: React.FC = () => {
         }}
       />
 
-      {/* Menu Bar */}
-      <MenuBar />
-
-      {/* Desktop Area */}
-      <div
-        className="absolute left-0 right-0 bottom-0"
-        style={{ top: `${MENUBAR_HEIGHT}px` }}
-      >
-        {/* Desktop Icons */}
-        <DesktopIcons />
-
-        {/* Window Manager */}
-        <div className="relative w-full h-full">
-          <WindowManager />
-        </div>
+      {/* Mobile OS (< 768px) */}
+      <div className="md:hidden">
+        <MobileOS />
       </div>
 
-      {/* Dock */}
-      <Dock />
+      {/* Desktop OS (>= 768px) */}
+      <div className="hidden md:block">
+        {/* Menu Bar */}
+        <MenuBar />
+
+        {/* Desktop Area */}
+        <div
+          className="absolute left-0 right-0 bottom-0"
+          style={{ top: `${MENUBAR_HEIGHT}px` }}
+        >
+          {/* Desktop Icons */}
+          <DesktopIcons />
+
+          {/* Window Manager */}
+          <div className="relative w-full h-full">
+            <WindowManager />
+          </div>
+        </div>
+
+        {/* Dock */}
+        <Dock />
+      </div>
 
       {/* Full CLI Terminal Overlay */}
       <TerminalOverlay />

@@ -124,10 +124,10 @@ export const ProjectsApp: React.FC = () => {
     : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <div className="p-5 space-y-4 select-text">
+    <div className="p-4 sm:p-5 space-y-4 select-text">
       {/* Header */}
       <motion.div
-        className="flex items-end justify-between"
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
@@ -142,7 +142,7 @@ export const ProjectsApp: React.FC = () => {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex gap-1 p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+        <div className="flex gap-1 p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.06] self-start sm:self-auto overflow-x-auto max-w-full">
           {FILTER_TABS.map((tab) => (
             <button
               key={tab.value}
@@ -167,7 +167,7 @@ export const ProjectsApp: React.FC = () => {
       </motion.div>
 
       {/* Project Grid */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <AnimatePresence mode="popLayout">
           {filtered.map((project, i) => (
             <motion.div

@@ -55,7 +55,7 @@ export const TerminalOverlay: React.FC = () => {
         output = (
           <div className="space-y-1.5 text-xs text-emerald-300/90 my-1">
             <p className="text-emerald-400 font-bold">AVAILABLE COMMANDS:</p>
-            <div className="grid grid-cols-[120px_1fr] gap-x-4 gap-y-1 font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-x-4 gap-y-1 font-mono">
               <span className="text-cyan-400 font-semibold">about</span>
               <span>Display Hari's bio &amp; background info</span>
 
@@ -273,7 +273,7 @@ export const TerminalOverlay: React.FC = () => {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[200] bg-neutral-950/95 backdrop-blur-2xl text-emerald-400 font-mono flex flex-col select-text"
+        className="fixed inset-x-0 top-0 bottom-14 md:bottom-0 z-[200] bg-neutral-950/95 backdrop-blur-2xl text-emerald-400 font-mono flex flex-col select-text"
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.98 }}
@@ -281,47 +281,49 @@ export const TerminalOverlay: React.FC = () => {
         onClick={() => inputRef.current?.focus()}
       >
         {/* Terminal Header Bar */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.04] border-b border-emerald-500/20 select-none">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 bg-white/[0.04] border-b border-emerald-500/20 select-none gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button onClick={toggleCliMode} className="w-3 h-3 rounded-full bg-rose-500 hover:opacity-80 transition-opacity" title="Exit CLI" />
               <div className="w-3 h-3 rounded-full bg-amber-500 opacity-60" />
               <div className="w-3 h-3 rounded-full bg-emerald-500 opacity-60" />
             </div>
-            <div className="flex items-center gap-2 text-xs text-emerald-400 font-bold">
-              <IoTerminal className="w-4 h-4 text-emerald-400" />
-              <span>Hari Babu S R — CLI Mode v2.4</span>
+            <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-emerald-400 font-bold truncate">
+              <IoTerminal className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="sm:hidden">CLI v2.4</span>
+              <span className="hidden sm:inline">Hari Babu S R — CLI Mode v2.4</span>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => handleCommand('help')}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-white/[0.06] border border-emerald-500/30 text-xs text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded bg-white/[0.06] border border-emerald-500/30 text-xs text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
             >
               <IoHelpCircleOutline className="w-3.5 h-3.5" />
-              <span>Help</span>
+              <span className="hidden sm:inline">Help</span>
             </button>
             <button
               onClick={clearHistory}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-white/[0.06] border border-emerald-500/30 text-xs text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded bg-white/[0.06] border border-emerald-500/30 text-xs text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer"
             >
               <IoTrashOutline className="w-3.5 h-3.5" />
-              <span>Clear</span>
+              <span className="hidden sm:inline">Clear</span>
             </button>
             <button
               onClick={toggleCliMode}
-              className="flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/30 transition-colors cursor-pointer shadow-lg shadow-emerald-500/10"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/30 transition-colors cursor-pointer shadow-lg shadow-emerald-500/10"
             >
               <IoDesktopOutline className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Return to GUI Desktop</span>
+              <span className="sm:hidden">GUI</span>
+              <span className="hidden sm:inline">Return to GUI Desktop</span>
             </button>
           </div>
         </div>
 
         {/* Terminal Output Area */}
-        <div ref={scrollRef} className="flex-1 p-5 overflow-y-auto space-y-4 font-mono">
+        <div ref={scrollRef} className="flex-1 p-3.5 sm:p-5 overflow-y-auto space-y-4 font-mono">
           {history.map((log) => {
             if (log.id === 'init-welcome') {
               return (

@@ -27,13 +27,13 @@ const fadeUp = {
 export const AboutApp: React.FC = () => {
   return (
     <motion.div
-      className="p-6 space-y-6 select-text"
+      className="p-4 sm:p-6 space-y-6 select-text"
       variants={stagger}
       initial="hidden"
       animate="show"
     >
       {/* Name Header with Location in Top-Right */}
-      <motion.div variants={fadeUp} className="flex items-start justify-between gap-4">
+      <motion.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-white">
             Hari Babu S R
@@ -44,7 +44,7 @@ export const AboutApp: React.FC = () => {
         </div>
 
         {/* Location Badge in Top Right */}
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-white/70 whitespace-nowrap shrink-0">
+        <div className="self-start flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-white/70 whitespace-nowrap shrink-0">
           <IoLocationSharp className="w-3.5 h-3.5 text-cyan-400" />
           <span>Davanagere, Karnataka, India</span>
         </div>
@@ -89,9 +89,9 @@ export const AboutApp: React.FC = () => {
               transition={{ duration: 0.4, delay: 0.2 + i * 0.08, ease: EASE_OUT_EXPO }}
               whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.06)', borderColor: 'rgba(255, 255, 255, 0.1)' }}
             >
-              <div className="flex items-start justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
                 <h3 className="text-sm font-semibold text-white">{edu.degree}</h3>
-                <span className="text-[11px] text-white/40 whitespace-nowrap ml-3">
+                <span className="text-[11px] text-white/40 whitespace-nowrap sm:ml-3">
                   {edu.period}
                 </span>
               </div>

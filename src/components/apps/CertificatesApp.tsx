@@ -54,7 +54,7 @@ export const CertificatesApp: React.FC = () => {
     : null;
 
   return (
-    <div className="p-5 space-y-4 select-text relative">
+    <div className="p-4 sm:p-5 space-y-4 select-text relative">
       {/* Header */}
       <motion.div
         className="space-y-0.5"
@@ -71,7 +71,7 @@ export const CertificatesApp: React.FC = () => {
       </motion.div>
 
       {/* Certificate Grid */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {CERTIFICATES.map((cert, i) => (
           <motion.div
             key={cert.id}
@@ -125,7 +125,7 @@ export const CertificatesApp: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
             onClick={() => setExpanded(null)}
           >
             <motion.div
@@ -134,7 +134,7 @@ export const CertificatesApp: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-              className="relative max-w-[85vw] max-h-[85vh] rounded-xl overflow-hidden shadow-2xl"
+              className="relative max-w-[95vw] sm:max-w-[85vw] max-h-[85vh] rounded-xl overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button

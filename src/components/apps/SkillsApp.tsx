@@ -55,7 +55,7 @@ export const SkillsApp: React.FC = () => {
   let globalIndex = 0;
 
   return (
-    <div className="p-6 space-y-5 select-text">
+    <div className="p-4 sm:p-6 space-y-5 select-text">
       <motion.div
         className="space-y-1"
         initial={{ opacity: 0, y: 10 }}

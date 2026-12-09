@@ -31,7 +31,7 @@ export const PhotoApp: React.FC = () => {
         <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 border border-white/15 backdrop-blur-md">
           <IoCamera className="w-3.5 h-3.5 text-cyan-400" />
           <span className="text-[10px] font-semibold text-white/90 tracking-wide uppercase">
-            Portrait &middot; avatar1.jpg
+            Portrait 
           </span>
         </div>
 

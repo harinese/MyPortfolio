@@ -39,7 +39,7 @@ export const AboutApp: React.FC = () => {
             Hari Babu S R
           </h1>
           <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
-            MCA Student &amp; Full-Stack Architect
+            MCA Student &amp; Full-Stack Developer
           </p>
         </div>
 

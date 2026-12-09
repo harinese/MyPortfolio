@@ -16,7 +16,7 @@ export const PhotoApp: React.FC = () => {
         transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
       >
         <Image
-          src="/avatar1.jpg"
+          src="/Hari.png"
           alt="Hari Babu S R"
           fill
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"

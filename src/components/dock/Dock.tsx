@@ -35,7 +35,7 @@ export const Dock: React.FC = () => {
       id: 'linkedin',
       label: 'LinkedIn',
       icon: <IoLogoLinkedin className="w-full h-full text-blue-400" />,
-      url: 'https://www.linkedin.com/in/hari-babu-nese-a29b27237/',
+      url: 'https://www.linkedin.com/in/hari-babu-nese/',
     },
     {
       id: 'github',
